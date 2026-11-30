@@ -1,7 +1,3 @@
-/* ============================================
-   RAÍZES DO NORDESTE — Cardápio Styles
-   ============================================ */
-
 .cardapio-header {
   display: flex;
   align-items: flex-start;
@@ -40,7 +36,6 @@
   min-width: 200px;
 }
 
-/* Categories Navigation */
 .categories-nav {
   display: flex;
   gap: var(--space-sm);
@@ -78,7 +73,6 @@
   color: var(--on-primary);
 }
 
-/* Product Modal */
 .product-modal-overlay {
   position: fixed;
   inset: 0;
@@ -215,7 +209,6 @@
     width: 100%;
   }
 }
-/* ---- Carrinho no cardápio (v1.1) ---- */
 .in-cart-tag {
   position: absolute;
   top: 12px;
