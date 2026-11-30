@@ -1,32 +1,22 @@
-/* ============================================
-   RAÍZES DO NORDESTE — App.js (Global Logic)
-   ============================================ */
-
-// ---- Helpers ----
 function escapeHTML(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
-// ---- Cart State (localStorage) ----
-// Cada linha do carrinho: { uid, id, name, price, img, qty, note, category?, seasonal? }
-// A mesma comida com observações diferentes ocupa linhas diferentes.
 const Cart = {
   KEY: 'raizes_cart',
   COUPON_KEY: 'raizes_coupon',
   SERVICE_FEE: 2.00,
-  MAX_QTY: 20,      // limite por linha
+  MAX_QTY: 20,      
   NOTE_MAX: 80,
   listeners: [],
 
-  // Cupons de demonstração (em produção viriam da API)
   COUPONS: {
     TAPIOCA10: { label: '10% em tapiocas', type: 'pct', value: 10, cats: ['tapiocas'] },
     JUNINO15: { label: '15% nos itens juninos', type: 'pct', value: 15, seasonalOnly: true },
     RAIZES5: { label: 'R$ 5,00 em pedidos a partir de R$ 30,00', type: 'fixed', value: 5, min: 30 }
   },
 
-  // Registra uma função chamada sempre que o carrinho mudar (e ao carregar a página)
   onChange(fn) { this.listeners.push(fn); },
 
   newUid() { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); },
@@ -42,21 +32,21 @@ const Cart = {
       .filter(i => i && typeof i === 'object' && Number.isFinite(+i.id) && Number.isFinite(+i.price) && +i.qty > 0)
       .map(i => {
         const n = { ...i, id: +i.id, price: +i.price, qty: Math.min(Math.floor(+i.qty), this.MAX_QTY), note: typeof i.note === 'string' ? i.note : '' };
-        if (!n.uid) { n.uid = this.newUid(); dirty = true; }   // carrinhos salvos por versões anteriores
+        if (!n.uid) { n.uid = this.newUid(); dirty = true; }   
         return n;
       });
     if (dirty || items.length !== raw.length) {
-      try { localStorage.setItem(this.KEY, JSON.stringify(items)); } catch { /* sem armazenamento */ }
+      try { localStorage.setItem(this.KEY, JSON.stringify(items)); } catch { }
     }
     return items;
   },
 
   saveItems(items) {
-    try { localStorage.setItem(this.KEY, JSON.stringify(items)); } catch { /* sem armazenamento */ }
+    try { localStorage.setItem(this.KEY, JSON.stringify(items)); } catch { }
     this.updateBadge();
   },
 
-  // product: { id, name, price, img, category?, seasonal? } — retorna true se adicionou algo
+ 
   addItem(product, qty = 1, note = '') {
     qty = Math.max(1, Math.floor(+qty) || 1);
     note = this.cleanNote(note);
@@ -81,7 +71,6 @@ const Cart = {
     return true;
   },
 
-  // --- operações por linha (uid) ---
   removeLine(uid) { this.saveItems(this.getItems().filter(i => i.uid !== uid)); },
 
   setQty(uid, qty) {
@@ -101,12 +90,11 @@ const Cart = {
     const it = items.find(i => i.uid === uid);
     if (!it || it.note === note) return;
     it.note = note;
-    const twin = items.find(i => i !== it && i.id === it.id && i.note === note); // junta linhas idênticas
+    const twin = items.find(i => i !== it && i.id === it.id && i.note === note); 
     if (twin) { twin.qty = Math.min(this.MAX_QTY, twin.qty + it.qty); items.splice(items.indexOf(it), 1); }
     this.saveItems(items);
   },
 
-  // --- compatibilidade com o código antigo (por id do produto) ---
   removeItem(id) { this.saveItems(this.getItems().filter(i => i.id !== id)); },
   updateQty(id, qty) {
     const items = this.getItems();
@@ -114,7 +102,7 @@ const Cart = {
     if (item) { item.qty = Math.min(this.MAX_QTY, Math.max(1, qty)); this.saveItems(items); }
   },
 
-  getTotal() {                       // subtotal (sem taxa e sem desconto)
+  getTotal() {                     
     return round2(this.getItems().reduce((sum, i) => sum + i.price * i.qty, 0));
   },
 
@@ -123,15 +111,13 @@ const Cart = {
   },
 
   clear() {
-    try { localStorage.removeItem(this.KEY); localStorage.removeItem(this.COUPON_KEY); } catch { /* */ }
+    try { localStorage.removeItem(this.KEY); localStorage.removeItem(this.COUPON_KEY); } catch { }
     this.updateBadge();
   },
 
-  // Revalida o carrinho com o catálogo: remove itens que saíram do cardápio ou ficaram
-  // indisponíveis e atualiza nome/preço. Retorna { removed: [nomes], updated: [nomes] }.
   sync() {
     const result = { removed: [], updated: [] };
-    if (typeof products === 'undefined') return result;     // página sem catalogo.js
+    if (typeof products === 'undefined') return result;    
     const before = this.getItems();
     const after = [];
     before.forEach(i => {
@@ -144,7 +130,6 @@ const Cart = {
     return result;
   },
 
-  // --- cupom ---
   getCouponCode() { try { return localStorage.getItem(this.COUPON_KEY) || ''; } catch { return ''; } },
 
   evalCoupon(code, items) {
@@ -168,17 +153,17 @@ const Cart = {
     if (!code) return { ok: false, error: 'Digite um cupom.' };
     const r = this.evalCoupon(code, this.getItems());
     if (!r.ok) return { ok: false, error: r.reason };
-    try { localStorage.setItem(this.COUPON_KEY, code); } catch { /* */ }
+    try { localStorage.setItem(this.COUPON_KEY, code); } catch {}
     this.updateBadge();
     return { ok: true, code, amount: r.amount };
   },
 
   removeCoupon() {
-    try { localStorage.removeItem(this.COUPON_KEY); } catch { /* */ }
+    try { localStorage.removeItem(this.COUPON_KEY); } catch {}
     this.updateBadge();
   },
 
-  // Totais do pedido: subtotal, desconto do cupom (se válido para o carrinho atual), taxa e total
+
   getTotals() {
     const items = this.getItems();
     const count = items.reduce((s, i) => s + i.qty, 0);
@@ -206,7 +191,6 @@ const Cart = {
   }
 };
 
-// ---- Toast Notifications ----
 const Toast = {
   container: null,
 
@@ -236,7 +220,6 @@ const Toast = {
   }
 };
 
-// ---- LGPD Cookie Banner ----
 const LGPD = {
   KEY: 'raizes_lgpd_consent',
 
@@ -262,7 +245,6 @@ const LGPD = {
   }
 };
 
-// ---- Auth State ----
 const Auth = {
   KEY: 'raizes_user',
 
@@ -308,13 +290,11 @@ const Auth = {
   }
 };
 
-// ---- Mobile Nav Toggle ----
 function toggleMobileNav() {
   const nav = document.querySelector('.navbar-nav');
   if (nav) nav.classList.toggle('open');
 }
 
-// ---- Scroll Animation ----
 function initScrollAnimations() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -330,12 +310,10 @@ function initScrollAnimations() {
   });
 }
 
-// ---- Format Currency (BRL) ----
 function formatCurrency(value) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-// ---- Generate Navbar HTML ----
 function getNavbarHTML(activePage = '') {
   const user = Auth.getUser();
   const cartCount = Cart.getCount();
@@ -376,7 +354,6 @@ function getNavbarHTML(activePage = '') {
   </nav>`;
 }
 
-// ---- Generate Footer HTML ----
 function getFooterHTML() {
   return `
   <footer class="footer">
@@ -432,7 +409,6 @@ function getFooterHTML() {
   </div>`;
 }
 
-// ---- Init on DOM Load ----
 document.addEventListener('DOMContentLoaded', () => {
   Toast.init();
   Cart.updateBadge();
