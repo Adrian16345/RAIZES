@@ -11,7 +11,6 @@
 </head>
 <body>
   <div class="admin-layout">
-    <!-- Sidebar -->
     <aside class="sidebar" id="adminSidebar">
       <div class="sidebar-brand">
         <div class="brand-icon" style="width:32px;height:32px;font-size:1rem;">🌿</div>
@@ -42,12 +41,9 @@
       </nav>
     </aside>
 
-    <!-- Main Content -->
     <main class="admin-main">
-      <!-- Mobile sidebar toggle -->
       <button class="btn btn-secondary btn-sm mb-lg" onclick="document.getElementById('adminSidebar').classList.toggle('open')" style="display:none;" id="sidebarToggle">☰ Menu</button>
 
-      <!-- Dashboard Section -->
       <div id="section-dashboard">
         <div class="admin-header">
           <div>
@@ -60,7 +56,6 @@
           </div>
         </div>
 
-        <!-- Stats -->
         <div class="stats-grid">
           <div class="stat-card animate-in">
             <div class="stat-icon orange">💰</div>
@@ -88,7 +83,6 @@
           </div>
         </div>
 
-        <!-- Charts -->
         <div class="charts-grid">
           <div class="chart-container">
             <div class="chart-header">
@@ -117,7 +111,6 @@
           </div>
         </div>
 
-        <!-- Revenue by Unit Table -->
         <div class="chart-container mt-xl">
           <div class="chart-header"><h4>🏪 Faturamento por Unidade</h4></div>
           <div class="table-container">
@@ -137,7 +130,6 @@
           </div>
         </div>
 
-        <!-- Channel Distribution -->
         <div class="charts-grid mt-xl">
           <div class="chart-container">
             <div class="chart-header"><h4>📱 Pedidos por Canal</h4></div>
@@ -158,7 +150,6 @@
         </div>
       </div>
 
-      <!-- Vendas Section -->
       <div id="section-vendas" style="display:none;">
         <div class="admin-header"><div><h1>Relatório de <span class="text-gradient">Vendas</span></h1><p class="header-meta">Dados financeiros consolidados</p></div></div>
         <div class="chart-container">
@@ -167,7 +158,6 @@
         </div>
       </div>
 
-      <!-- Produtos Section -->
       <div id="section-produtos" style="display:none;">
         <div class="admin-header"><div><h1>Gestão de <span class="text-gradient">Produtos</span></h1><p class="header-meta">Cardápio centralizado da rede</p></div></div>
         <div class="table-container">
@@ -185,7 +175,6 @@
         </div>
       </div>
 
-      <!-- Auditoria Section -->
       <div id="section-auditoria" style="display:none;">
         <div class="admin-header"><div><h1>Auditoria de <span class="text-gradient">Operações</span></h1><p class="header-meta">Registro de operações sensíveis para rastreabilidade</p></div></div>
         <div class="chart-container">
@@ -218,7 +207,6 @@
       if (section === 'vendas') initRevenueChart();
     }
 
-    // Sales by Region Chart
     function initCharts() {
       const salesCtx = document.getElementById('salesChart');
       if (salesCtx) {
@@ -245,7 +233,6 @@
         });
       }
 
-      // Channel distribution chart
       const channelCtx = document.getElementById('channelChart');
       if (channelCtx) {
         new Chart(channelCtx, {
@@ -289,7 +276,6 @@
       });
     }
 
-    // Responsive sidebar toggle
     function checkMobile() {
       const toggle = document.getElementById('sidebarToggle');
       if (toggle) toggle.style.display = window.innerWidth <= 1024 ? 'inline-flex' : 'none';
