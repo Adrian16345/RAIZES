@@ -45,7 +45,6 @@
           <div class="auth-tab" onclick="showTab('register')">Cadastrar</div>
         </div>
 
-        <!-- Login Form -->
         <form id="loginForm" onsubmit="handleLogin(event)">
           <div class="form-group">
             <label class="form-label">E-mail</label>
@@ -61,7 +60,6 @@
           </div>
         </form>
 
-        <!-- Register Form -->
         <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
           <div class="form-group">
             <label class="form-label">Nome completo</label>
@@ -88,7 +86,6 @@
             <input type="password" class="form-input" placeholder="Repita a senha" id="regPasswordConfirm" required>
           </div>
 
-          <!-- LGPD Consent -->
           <div class="lgpd-notice">
             <div class="lgpd-title">🔒 Proteção de Dados (LGPD)</div>
             <p>Seus dados pessoais serão tratados conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Utilizaremos suas informações exclusivamente para:</p>
@@ -116,7 +113,6 @@
           <button type="submit" class="btn btn-primary btn-lg btn-full">Criar Conta</button>
         </form>
 
-        <!-- Admin / Manager links -->
         <div class="admin-access">
           <p style="color:var(--text-muted);">Acesso administrativo:</p>
           <div class="admin-links">
@@ -156,7 +152,6 @@
     function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value;
-      // Simulate login
       const user = { name: email.split('@')[0], email, points: 150, level: 'Prata' };
       Auth.login(user);
       Toast.show('Login realizado com sucesso!', 'success');
@@ -180,7 +175,6 @@
       setTimeout(() => window.location.href = 'index.html', 1000);
     }
 
-    // Redirect if already logged in
     document.addEventListener('DOMContentLoaded', () => {
       if (Auth.isLoggedIn()) {
         Toast.show('Você já está logado.', 'info');
