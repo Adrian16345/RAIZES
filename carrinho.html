@@ -250,7 +250,7 @@
       const before = Cart.getItems().length;
       Cart.setNote(uid, input.value);
       input.value = Cart.cleanNote(input.value);
-      if (Cart.getItems().length !== before) renderCart();   // linhas idênticas foram unidas
+      if (Cart.getItems().length !== before) renderCart();   
     }
 
     function removeLine(uid) {
@@ -285,7 +285,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const s = Cart.sync();   // revalida o carrinho com o cardápio
+      const s = Cart.sync();   
       if (s.removed.length) Toast.show(`Removido (indisponível no cardápio): ${s.removed.join(', ')}`, 'warning', 5000);
       if (s.updated.length) Toast.show(`Preço atualizado: ${s.updated.join(', ')}`, 'info', 5000);
       markChannel();
