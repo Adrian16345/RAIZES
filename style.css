@@ -1,23 +1,16 @@
-/* ============================================
-   RAÍZES DO NORDESTE — Design System
-   Tema: Azul-marinho + Dourado (restaurante) + Glassmorphism
-   ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
-/* ---------- CSS Variables ---------- */
 :root {
-  /* Primary palette — Nordeste */
   --primary: #C9A24D;
   --primary-light: #E2C275;
   --primary-dark: #A8842F;
-  --on-primary: #0A1A2F;   /* texto sobre a cor da marca (contraste 7:1) */
+  --on-primary: #0A1A2F;   
   --secondary: #E2C275;
   --secondary-light: #EDD9A3;
   --accent: #3E6FA3;
   --accent-light: #5B8FC7;
 
-  /* Backgrounds */
   --bg-dark: #091525;
   --bg-surface: #0E1F36;
   --bg-card: rgba(255, 255, 255, 0.04);
@@ -25,39 +18,32 @@
   --bg-glass: rgba(9, 21, 37, 0.8);
   --bg-overlay: rgba(0, 0, 0, 0.6);
 
-  /* Text */
   --text-primary: #F5F1E8;
   --text-secondary: #A3B4CC;
   --text-muted: #6F86A6;
   --text-accent: #C9A24D;
 
-  /* Status */
   --success: #3FB950;
   --error: #F85149;
   --warning: #E3943B;
   --info: #58A6FF;
 
-  /* Borders */
   --border: rgba(170, 200, 240, 0.12);
   --border-hover: rgba(170, 200, 240, 0.24);
 
-  /* Shadows */
   --shadow-sm: 0 1px 3px rgba(2, 8, 18, 0.35);
   --shadow-md: 0 4px 12px rgba(2, 8, 18, 0.45);
   --shadow-lg: 0 8px 32px rgba(2, 8, 18, 0.55);
   --shadow-glow: 0 0 20px rgba(201, 162, 77, 0.28);
 
-  /* Gradients */
   --gradient-primary: linear-gradient(135deg, #B8903A, #E2C275);
   --gradient-dark: linear-gradient(180deg, #091525 0%, #0E1F36 100%);
   --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
   --gradient-hero: linear-gradient(135deg, rgba(62, 111, 163, 0.28), rgba(14, 31, 54, 0.5));
 
-  /* Typography */
   --font-display: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
 
-  /* Spacing */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -66,24 +52,20 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
 
-  /* Radius */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Transitions */
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
   --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Layout */
   --container-max: 1200px;
   --navbar-height: 72px;
 }
 
-/* ---------- Reset & Base ---------- */
 *,
 *::before,
 *::after {
@@ -140,7 +122,6 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Typography ---------- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -170,7 +151,6 @@ p {
 .text-xs { font-size: 0.75rem; }
 .text-lg { font-size: 1.125rem; }
 
-/* ---------- Layout ---------- */
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
@@ -222,7 +202,6 @@ p {
 .gap-lg { gap: var(--space-lg); }
 .gap-xl { gap: var(--space-xl); }
 
-/* ---------- Navbar ---------- */
 .navbar {
   position: fixed;
   top: 0;
@@ -358,7 +337,6 @@ p {
   transition: all var(--transition-fast);
 }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -433,7 +411,6 @@ p {
   transform: scale(0.97);
 }
 
-/* ---------- Cards ---------- */
 .card {
   background: var(--gradient-card);
   border: 1px solid var(--border);
@@ -470,7 +447,6 @@ p {
   padding: var(--space-lg);
 }
 
-/* ---------- Product Card ---------- */
 .product-card {
   background: var(--gradient-card);
   border: 1px solid var(--border);
@@ -533,7 +509,6 @@ p {
   font-weight: 400;
 }
 
-/* ---------- Forms ---------- */
 .form-group {
   margin-bottom: var(--space-lg);
 }
@@ -591,7 +566,6 @@ p {
   margin-top: var(--space-xs);
 }
 
-/* ---------- Badges ---------- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -627,7 +601,6 @@ p {
   color: var(--info);
 }
 
-/* ---------- Status Steps ---------- */
 .status-steps {
   display: flex;
   align-items: center;
@@ -707,7 +680,6 @@ p {
   color: var(--text-primary);
 }
 
-/* ---------- Tables ---------- */
 .table-container {
   overflow-x: auto;
   border-radius: var(--radius-lg);
@@ -748,7 +720,6 @@ tr:hover td {
   background: var(--bg-card);
 }
 
-/* ---------- Stats Card ---------- */
 .stat-card {
   background: var(--gradient-card);
   border: 1px solid var(--border);
@@ -790,7 +761,6 @@ tr:hover td {
 .stat-change.positive { color: var(--success); }
 .stat-change.negative { color: var(--error); }
 
-/* ---------- Footer ---------- */
 .footer {
   background: var(--bg-surface);
   border-top: 1px solid var(--border);
@@ -849,7 +819,6 @@ tr:hover td {
   color: var(--text-muted);
 }
 
-/* ---------- LGPD Cookie Banner ---------- */
 .cookie-banner {
   position: fixed;
   bottom: 0;
@@ -889,7 +858,6 @@ tr:hover td {
   flex-shrink: 0;
 }
 
-/* ---------- Animations ---------- */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
@@ -940,7 +908,6 @@ tr:hover td {
 .animate-in:nth-child(5) { animation-delay: 0.4s; }
 .animate-in:nth-child(6) { animation-delay: 0.5s; }
 
-/* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -958,7 +925,6 @@ tr:hover td {
   background: var(--text-secondary);
 }
 
-/* ---------- Utility ---------- */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -982,7 +948,6 @@ tr:hover td {
 .mb-lg { margin-bottom: var(--space-lg); }
 .mb-xl { margin-bottom: var(--space-xl); }
 
-/* ---------- Loading Spinner ---------- */
 .spinner {
   width: 40px;
   height: 40px;
@@ -992,7 +957,6 @@ tr:hover td {
   animation: spin 0.8s linear infinite;
 }
 
-/* ---------- Toast / Notification ---------- */
 .toast-container {
   position: fixed;
   top: calc(var(--navbar-height) + var(--space-md));
@@ -1022,7 +986,6 @@ tr:hover td {
 .toast.warning { border-left: 3px solid var(--warning); }
 .toast.info { border-left: 3px solid var(--info); }
 
-/* ---------- Modal ---------- */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1057,7 +1020,6 @@ tr:hover td {
   transform: scale(1);
 }
 
-/* ---------- Sidebar (Admin) ---------- */
 .admin-layout {
   min-height: 100vh;
 }
@@ -1124,7 +1086,6 @@ tr:hover td {
   padding: var(--space-xl);
 }
 
-/* ---------- Chart Container ---------- */
 .chart-container {
   background: var(--gradient-card);
   border: 1px solid var(--border);
@@ -1143,7 +1104,6 @@ tr:hover td {
   font-size: 1rem;
 }
 
-/* ---------- Empty State ---------- */
 .empty-state {
   text-align: center;
   padding: var(--space-3xl);
