@@ -68,7 +68,6 @@
     <div class="container fidelity-page">
       <h1 class="mb-xl">Clube <span class="text-gradient">Raízes</span> ⭐</h1>
 
-      <!-- Not logged in -->
       <div id="notLogged" style="display:none;">
         <div class="empty-state">
           <div class="empty-icon">⭐</div>
@@ -78,7 +77,6 @@
         </div>
       </div>
 
-      <!-- Logged in -->
       <div id="loyaltyContent" style="display:none;">
         <div class="loyalty-hero">
           <div class="content">
@@ -101,11 +99,9 @@
           </div>
         </div>
 
-        <!-- Rewards -->
         <h3 class="mb-lg">Recompensas Disponíveis</h3>
         <div class="rewards-grid" id="rewardsGrid"></div>
 
-        <!-- History -->
         <div class="history-section">
           <h3 class="mb-lg">Histórico de Pontos</h3>
           <div id="historyList"></div>
@@ -151,7 +147,6 @@
       document.getElementById('userName').textContent = user.name;
       document.getElementById('pointsCount').textContent = points;
 
-      // Level calculation
       let level = 'Bronze', nextLvl = 'Prata', needed = 100 - points, progress = (points / 100) * 100;
       if (points >= 100) { level = 'Prata'; nextLvl = 'Ouro'; needed = 500 - points; progress = ((points - 100) / 400) * 100; }
       if (points >= 500) { level = 'Ouro'; nextLvl = 'Diamante'; needed = 1500 - points; progress = ((points - 500) / 1000) * 100; }
@@ -165,7 +160,6 @@
       document.getElementById('nextLevel').textContent = needed > 0 ? `Faltam ${needed} pts para ${nextLvl}` : 'Nível máximo alcançado!';
       document.getElementById('progressFill').style.width = `${Math.min(100, Math.max(5, progress))}%`;
 
-      // Rewards
       document.getElementById('rewardsGrid').innerHTML = rewards.map(r => {
         const canRedeem = points >= r.points;
         return `
@@ -181,7 +175,6 @@
         `;
       }).join('');
 
-      // History
       document.getElementById('historyList').innerHTML = history.map(h => `
         <div class="history-item">
           <div class="history-info">
