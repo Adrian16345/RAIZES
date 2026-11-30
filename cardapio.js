@@ -1,10 +1,3 @@
-/* ============================================
-   RAÍZES DO NORDESTE — Cardápio Logic
-   ============================================ */
-
-// O catálogo (const products) agora vive em catalogo.js — carregue-o antes deste arquivo.
-
-
 let currentCategory = 'all';
 
 function setCategory(category) {
@@ -60,7 +53,6 @@ function renderProducts(list) {
   refreshCartUI();
 }
 
-// ---- Carrinho no cardápio ----
 function productToCartItem(p) {
   return { id: p.id, name: p.name, price: p.price, img: p.img, category: p.category, seasonal: p.seasonal };
 }
@@ -71,7 +63,6 @@ function quickAdd(id) {
   Cart.addItem(productToCartItem(p));
 }
 
-// Atualiza a barra "Ver carrinho" e o selo "no carrinho" de cada produto
 function refreshCartUI() {
   const counts = {};
   Cart.getItems().forEach(i => { counts[i.id] = (counts[i.id] || 0) + i.qty; });
@@ -95,7 +86,6 @@ function refreshCartUI() {
   positionCartBar();
 }
 
-// Enquanto o aviso de cookies (LGPD) estiver na tela, a barra do carrinho fica acima dele
 function positionCartBar() {
   const bar = document.getElementById('cartBar');
   if (!bar) return;
@@ -109,7 +99,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 Cart.onChange(refreshCartUI);
 
-// Product Modal
 let modalQty = 1;
 let modalProductId = null;
 
@@ -181,7 +170,6 @@ function addFromModal() {
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProductModal(); });
 
-// Init
 document.addEventListener('DOMContentLoaded', () => {
   const unit = localStorage.getItem('raizes_unit');
   document.getElementById('unitLabel').textContent = unit ? `📍 ${unit}` : '📍 Selecione uma unidade na página inicial';
