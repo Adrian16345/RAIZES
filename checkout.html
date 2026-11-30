@@ -74,7 +74,6 @@
         <div class="checkout-step" id="step3"><span class="step-num">3</span> Confirmação</div>
       </div>
 
-      <!-- Payment Form -->
       <div id="paymentForm">
         <div class="checkout-section">
           <h3>💳 Método de Pagamento</h3>
@@ -107,7 +106,6 @@
           <div id="checkoutSummary"></div>
         </div>
 
-        <!-- LGPD Consent -->
         <div class="lgpd-consent">
           <div class="lgpd-title">🔒 Consentimento LGPD</div>
           <p>Em conformidade com a <strong>Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</strong>, solicitamos seu consentimento para o tratamento dos dados informados neste checkout.</p>
@@ -120,7 +118,6 @@
         <button class="btn btn-primary btn-lg btn-full" onclick="processPayment()" id="payBtn">Confirmar Pagamento</button>
       </div>
 
-      <!-- Payment Processing -->
       <div id="paymentProcessing" style="display:none;">
         <div class="checkout-section">
           <div class="payment-status">
@@ -131,7 +128,6 @@
         </div>
       </div>
 
-      <!-- Payment Success -->
       <div id="paymentSuccess" style="display:none;">
         <div class="checkout-section">
           <div class="payment-status">
@@ -182,7 +178,6 @@
     }
 
     function processPayment() {
-      // Validation
       const consent = document.getElementById('lgpdConsent').checked;
       if (!consent) { Toast.show('Você precisa aceitar o consentimento LGPD para continuar.', 'error'); return; }
 
@@ -197,7 +192,6 @@
 
       if (Cart.getItems().length === 0) { Toast.show('Seu carrinho está vazio.', 'error'); return; }
 
-      // Revalida com o cardápio: se algo mudou (preço/indisponível), mostra o resumo atualizado antes de cobrar
       const sync = Cart.sync();
       if (sync.removed.length || sync.updated.length) {
         renderCheckoutSummary();
@@ -205,13 +199,11 @@
         Toast.show('O carrinho foi atualizado com o cardápio. Confira o resumo e confirme novamente.', 'warning', 5000);
         return;
       }
-      const snapshot = Cart.getTotals();   // valores cobrados: congelados no momento da confirmação
+      const snapshot = Cart.getTotals(); 
 
-      // Simulate payment processing (desacoplado - gateway externo)
       document.getElementById('paymentForm').style.display = 'none';
       document.getElementById('paymentProcessing').style.display = 'block';
 
-      // Update steps
       document.getElementById('step2').classList.remove('active');
       document.getElementById('step2').classList.add('done');
       document.getElementById('step2').querySelector('.step-num').textContent = '✓';
@@ -222,11 +214,10 @@
 
         document.getElementById('step3').classList.add('active');
 
-        // Generate order number
         const orderNum = Math.floor(1000 + Math.random() * 9000);
         document.getElementById('orderNumber').textContent = orderNum;
 
-        // Save order
+
         const order = {
           id: orderNum,
           items: snapshot.items,
@@ -242,7 +233,6 @@
         };
         localStorage.setItem('raizes_current_order', JSON.stringify(order));
 
-        // Add loyalty points
         const user = Auth.getUser();
         if (user) {
           user.points = (user.points || 0) + Math.floor(snapshot.subtotal - snapshot.discount);
